@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-mark">S</div>
+      <div class="brand-name">Student<span>Desk</span></div>
+      <p class="side-caption">MANAGEMENT</p>
+      <nav>
+        <a class="nav-link active" href="#dashboard"><span>▦</span> Dashboard</a>
+        <a class="nav-link" href="#students"><span>♙</span> Students</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        <span>Database connected</span>
+        <small>SQLite</small>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">OVERVIEW</p>
+          <h1>Student Dashboard</h1>
+          <p class="subtitle">Manage student records in one place. <span lang="ar">إدارة بيانات الطلاب بسهولة</span></p>
+        </div>
+        <div class="top-right">
+          <div class="avatar">AD</div>
+          <div><strong>Administrator</strong><small>Admin account</small></div>
+        </div>
+      </header>
+
+      <section class="stats-grid" id="dashboard">
+        <article class="stat-card">
+          <div class="stat-icon blue">♙</div>
+          <p>Total Students</p>
+          <h2 id="totalStudents">0</h2>
+          <small>All registered students</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon purple">⌕</div>
+          <p>Quick Search</p>
+          <h2 class="stat-word">Find</h2>
+          <small>Search by ID or name</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon green">✓</div>
+          <p>Storage</p>
+          <h2 class="stat-word">SQLite</h2>
+          <small>Persistent local database</small>
+        </article>
+      </section>
+
+      <section class="content-grid" id="students">
+        <article class="panel form-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">NEW RECORD</p><h2>Add Student</h2></div>
+            <span class="heading-icon">＋</span>
+          </div>
+          <form id="studentForm">
+            <label for="studentId">Student ID</label>
+            <input id="studentId" type="number" min="1" placeholder="e.g. 101" required>
+            <label for="studentName">Full Name</label>
+            <input id="studentName" type="text" maxlength="80" placeholder="Enter student name" required>
+            <label for="studentAge">Age</label>
+            <input id="studentAge" type="number" min="1" max="120" placeholder="e.g. 19" required>
+            <button class="primary-button" type="submit">＋ Add Student</button>
+            <p class="form-hint">أدخل بيانات الطالب ثم اضغط إضافة.</p>
+          </form>
+        </article>
+
+        <article class="panel table-panel">
+          <div class="panel-heading table-heading">
+            <div><p class="eyebrow">STUDENT DIRECTORY</p><h2>All Students</h2></div>
+            <span class="count-pill" id="visibleCount">0 records</span>
+          </div>
+          <div class="search-wrap">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="Search by ID or student name...">
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>STUDENT ID</th><th>FULL NAME</th><th>AGE</th><th>ACTION</th></tr></thead>
+              <tbody id="studentsBody">
+                <tr><td colspan="4" class="empty-state">Loading student records...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-footer"><span id="tableMessage">Connected to local database</span><button id="refreshButton" class="text-button" type="button">↻ Refresh</button></div>
+        </article>
+      </section>
+      <div id="toast" class="toast" role="status"></div>
+      <footer>STUDENT MANAGEMENT SYSTEM <span>•</span> C++ / CROW / SQLITE</footer>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
